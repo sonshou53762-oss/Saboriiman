@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-deep: #161126;
+  --bg-mid: #221a38;
+  --bg-warm: #2e2347;
+  --cream: #f6efe4;
+  --cream-dim: #c9bfae;
+  --amber: #f5b860;
+  --peach: #f49d7b;
+  --lavender: #a48ce0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-deep: var(--bg-deep);
+  --color-mid: var(--bg-mid);
+  --color-warm: var(--bg-warm);
+  --color-cream: var(--cream);
+  --color-cream-dim: var(--cream-dim);
+  --color-amber: var(--amber);
+  --color-peach: var(--peach);
+  --color-lavender: var(--lavender);
+  --font-sans: var(--font-zen-maru), "Hiragino Maru Gothic ProN", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--cream);
+  font-family: var(--font-zen-maru), "Hiragino Maru Gothic ProN", sans-serif;
+  background: var(--bg-deep);
+  min-height: 100dvh;
+}
+
+/* 夕暮れの部屋 — 多層グラデーション背景 */
+.bg-dusk {
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(244, 157, 123, 0.22), transparent 60%),
+    radial-gradient(900px 600px at -10% 20%, rgba(164, 140, 224, 0.18), transparent 55%),
+    radial-gradient(800px 800px at 50% 110%, rgba(245, 184, 96, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-warm) 100%);
+}
+
+/* ガラスカード */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* 星（背景の点描） */
+.starfield::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(246, 239, 228, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 32% 8%, rgba(246, 239, 228, 0.4), transparent 100%),
+    radial-gradient(2px 2px at 58% 14%, rgba(245, 184, 96, 0.45), transparent 100%),
+    radial-gradient(1px 1px at 76% 26%, rgba(246, 239, 228, 0.35), transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 9%, rgba(164, 140, 224, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 44% 32%, rgba(246, 239, 228, 0.3), transparent 100%),
+    radial-gradient(1.5px 1.5px at 8% 44%, rgba(244, 157, 123, 0.35), transparent 100%);
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.animate-sway {
+  transform-origin: top center;
+  animation: sway 5s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.85); }
+  70% { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.animate-pop {
+  animation: popIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--amber) 20%,
+    #ffe9c4 40%,
+    var(--peach) 60%,
+    var(--amber) 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* CTAボタンの光彩 */
+.btn-glow {
+  box-shadow:
+    0 0 0 1px rgba(245, 184, 96, 0.35),
+    0 10px 40px -8px rgba(245, 184, 96, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-glow:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 0 0 1px rgba(245, 184, 96, 0.5),
+    0 16px 56px -8px rgba(245, 184, 96, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-glow:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* 設問の選択肢カード */
+.option-card {
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.option-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 184, 96, 0.6);
+  background: rgba(245, 184, 96, 0.08);
+}
+.option-card:active {
+  transform: scale(0.98);
+}
+
+/* プログレスバー */
+.progress-fill {
+  transition: width 0.45s cubic-bezier(0.3, 0.9, 0.3, 1);
 }
