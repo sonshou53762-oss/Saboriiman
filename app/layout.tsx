@@ -11,15 +11,15 @@ const zenMaru = Zen_Maru_Gothic({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://saboriman.vercel.app",
   ),
   title: "さぼり16診断｜あなたのサボり癖、動物でいうと？",
   description:
-    "12問・3分で、あなたの「サボり癖」を16種類のサボり動物で診断。完璧主義のあなたも、誘惑に弱いあなたも、ぜんぶ肯定します。",
+    "16問・3分で、あなたの「サボり癖」を16種類のサボり動物で診断。完璧主義のあなたも、誘惑に弱いあなたも、ぜんぶ肯定します。",
   openGraph: {
     title: "さぼり16診断｜あなたのサボり癖、動物でいうと？",
     description:
-      "12問・3分で、あなたの「サボり癖」を16種類のサボり動物で診断。",
+      "16問・3分で、あなたの「サボり癖」を16種類のサボり動物で診断。",
     type: "website",
   },
   twitter: {
