@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import ShareButtons from "@/components/ShareButtons";
+import ZenNotice from "@/components/ZenNotice";
 import { ALL_TYPE_CODES, AXIS_INFO, SABORI_TYPES, isTypeCode } from "@/lib/types";
 
 interface Props {
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const code = type.toUpperCase();
   if (!isTypeCode(code)) return {};
   const t = SABORI_TYPES[code];
-  const title = `${t.name}${t.emoji}｜さぼり16診断`;
+  const title = `${t.name}（${t.code}）${t.emoji}｜さぼり16診断`;
   const description = `「${t.catchphrase}」— あなたのサボり癖は ${t.animal} タイプでした。`;
   return {
     title,
@@ -26,17 +28,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: { card: "summary_large_image", title, description },
   };
 }
-
-const POLE_LABELS: Record<string, string> = {
-  P: "計画崩壊型",
-  T: "誘惑陥落型",
-  O: "行動派",
-  I: "冬眠派",
-  G: "自責型",
-  F: "開き直り型",
-  R: "ご褒美駆動",
-  L: "理屈駆動",
-};
 
 export default async function ResultPage({ params }: Props) {
   const { type } = await params;
@@ -62,29 +53,62 @@ export default async function ResultPage({ params }: Props) {
           >
             {t.emoji}
           </div>
-          <h1 className="mt-6 text-3xl font-black sm:text-4xl" style={{ color: t.accent }}>
+          <p
+            className="mt-6 text-sm font-black tracking-[0.35em]"
+            style={{ color: t.accent }}
+          >
+            {t.code}
+          </p>
+          <h1 className="mt-2 text-3xl font-black sm:text-4xl" style={{ color: t.accent }}>
             {t.name}
           </h1>
           <p className="mt-3 text-lg font-bold text-cream">
             「{t.catchphrase}」
           </p>
+          <Suspense fallback={null}>
+            <ZenNotice />
+          </Suspense>
         </div>
 
-        {/* ===== 4軸の内訳 ===== */}
-        <div className="mt-10 flex flex-wrap justify-center gap-2">
-          {code.split("").map((pole, i) => (
-            <span
-              key={i}
-              className="glass rounded-full px-4 py-1.5 text-xs font-bold text-cream-dim"
-            >
-              {AXIS_INFO[i].axis === 1 && "引き金："}
-              {AXIS_INFO[i].axis === 2 && "過ごし方："}
-              {AXIS_INFO[i].axis === 3 && "心の声："}
-              {AXIS_INFO[i].axis === 4 && "復帰："}
-              <span className="text-cream">{POLE_LABELS[pole]}</span>
-            </span>
-          ))}
-        </div>
+        {/* ===== 4軸の内訳（4文字の種明かし） ===== */}
+        <section className="glass animate-fade-up delay-100 mt-10 rounded-3xl p-7 sm:p-9">
+          <h2 className="text-sm font-black tracking-widest text-amber">
+            「{code}」— あなたの4文字の意味
+          </h2>
+          <div className="mt-5 space-y-4">
+            {AXIS_INFO.map((axis, i) => {
+              const mine = axis.a.letter === code[i] ? axis.a : axis.b;
+              const other = axis.a.letter === code[i] ? axis.b : axis.a;
+              return (
+                <div key={axis.axis} className="flex gap-4 rounded-2xl bg-white/5 p-4">
+                  <div className="flex flex-col items-center self-center">
+                    <span
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-lg font-black"
+                      style={{ background: `${t.accent}26`, color: t.accent }}
+                    >
+                      {mine.letter}
+                    </span>
+                    <span className="mt-1 text-[10px] font-bold text-cream-dim">
+                      {mine.en}
+                    </span>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-[11px] font-bold text-cream-dim">
+                      {axis.name} — {axis.question}
+                    </p>
+                    <p className="mt-1 text-sm font-black text-cream">{mine.label}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-cream-dim">
+                      {mine.description}
+                    </p>
+                    <p className="mt-1.5 text-[10px] text-cream-dim/70">
+                      ⇄ 反対側は {other.letter}（{other.en}）{other.label}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
         {/* ===== 解説 ===== */}
         <section className="glass animate-fade-up delay-200 mt-8 rounded-3xl p-7 sm:p-9">

@@ -8,7 +8,11 @@ export default function ShareButtons({ type }: { type: SaboriType }) {
 
   const text = `わたしのサボり癖は「${type.name}」${type.emoji} でした\n${type.catchphrase}——\n#さぼり16診断 #サボりーまん`;
 
-  const url = typeof window !== "undefined" ? window.location.href : "";
+  // ?zen=1 等のクエリは本人だけの種明かしなので、シェアURLには含めない
+  const url =
+    typeof window !== "undefined"
+      ? window.location.origin + window.location.pathname
+      : "";
 
   const shareX = () => {
     const intent = new URL("https://twitter.com/intent/tweet");

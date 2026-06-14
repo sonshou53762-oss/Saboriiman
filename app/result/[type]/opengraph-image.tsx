@@ -62,7 +62,18 @@ export default async function Image({
         <div style={{ marginTop: 16, fontSize: 150 }}>
           {OG_EMOJI_OVERRIDES[t.code] ?? t.emoji}
         </div>
-        <div style={{ marginTop: 16, fontSize: 76, color: t.accent, display: "flex" }}>
+        <div
+          style={{
+            marginTop: 14,
+            fontSize: 32,
+            color: t.accent,
+            letterSpacing: 14,
+            display: "flex",
+          }}
+        >
+          {t.code}
+        </div>
+        <div style={{ marginTop: 8, fontSize: 76, color: t.accent, display: "flex" }}>
           {t.name}
         </div>
         <div style={{ marginTop: 20, fontSize: 38, display: "flex" }}>

@@ -303,12 +303,91 @@ export const SABORI_TYPES: Record<TypeCode, SaboriType> = {
   },
 };
 
-export const AXIS_INFO = [
-  { axis: 1, poles: { a: "P", b: "T" }, labels: { P: "計画崩壊型", T: "誘惑陥落型" } },
-  { axis: 2, poles: { a: "O", b: "I" }, labels: { O: "行動派", I: "冬眠派" } },
-  { axis: 3, poles: { a: "G", b: "F" }, labels: { G: "自責型", F: "開き直り型" } },
-  { axis: 4, poles: { a: "R", b: "L" }, labels: { R: "ご褒美駆動", L: "理屈駆動" } },
-] as const;
+export interface PoleInfo {
+  letter: string;
+  en: string; // アルファベットの由来となる英単語
+  label: string;
+  description: string;
+}
+
+export interface AxisInfo {
+  axis: 1 | 2 | 3 | 4;
+  name: string;
+  question: string;
+  a: PoleInfo;
+  b: PoleInfo;
+}
+
+export const AXIS_INFO: AxisInfo[] = [
+  {
+    axis: 1,
+    name: "引き金",
+    question: "サボりは、どこから始まる？",
+    a: {
+      letter: "P",
+      en: "Plan",
+      label: "計画崩壊型",
+      description: "予定がひとつ崩れた瞬間、全部どうでもよくなる",
+    },
+    b: {
+      letter: "T",
+      en: "Temptation",
+      label: "誘惑陥落型",
+      description: "計画は無事。ただ、気づいたら誘惑に触れている",
+    },
+  },
+  {
+    axis: 2,
+    name: "過ごし方",
+    question: "サボっている間、何をしてる？",
+    a: {
+      letter: "O",
+      en: "Outdoor",
+      label: "行動派",
+      description: "外に出る・掃除を始める。サボりながら、なぜか動いている",
+    },
+    b: {
+      letter: "I",
+      en: "Indoor",
+      label: "冬眠派",
+      description: "布団と一体化し、エネルギー消費を限りなくゼロへ",
+    },
+  },
+  {
+    axis: 3,
+    name: "心の声",
+    question: "サボったあと、心に何が流れる？",
+    a: {
+      letter: "G",
+      en: "Guilt",
+      label: "自責型",
+      description: "「またやってしまった……」罪悪感がBGMになる",
+    },
+    b: {
+      letter: "F",
+      en: "Forgive",
+      label: "開き直り型",
+      description: "「そういう日もある」と自分を許す。むしろ快調",
+    },
+  },
+  {
+    axis: 4,
+    name: "復帰",
+    question: "どうすれば、また動き出せる？",
+    a: {
+      letter: "R",
+      en: "Reward",
+      label: "ご褒美駆動",
+      description: "おやつ・お風呂・楽しみの予約。飴で再起動する",
+    },
+    b: {
+      letter: "L",
+      en: "Logic",
+      label: "理屈駆動",
+      description: "「やる意味」に納得した瞬間、嘘のように動き出す",
+    },
+  },
+];
 
 export const ALL_TYPE_CODES = Object.keys(SABORI_TYPES) as TypeCode[];
 

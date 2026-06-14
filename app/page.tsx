@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SlothMascot from "@/components/SlothMascot";
-import { SABORI_TYPES, ALL_TYPE_CODES } from "@/lib/types";
+import { AXIS_INFO, SABORI_TYPES, ALL_TYPE_CODES } from "@/lib/types";
 
 export default function Home() {
   return (
@@ -22,7 +22,7 @@ export default function Home() {
         <p className="animate-fade-up delay-300 mt-6 max-w-xl text-base leading-relaxed text-cream-dim sm:text-lg">
           がんばれない日を、責めるのはもう終わり。
           <br className="hidden sm:block" />
-          12問・3分で、あなたの「サボり癖」を
+          16問・3分で、あなたの「サボり癖」を
           <span className="font-bold text-cream">16種類のサボり動物</span>
           で診断します。
         </p>
@@ -89,9 +89,52 @@ export default function Home() {
                   {t.emoji}
                 </span>
                 <span className="text-xs font-bold leading-tight">{t.name}</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-cream-dim">
+                  {t.code}
+                </span>
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* ===== 4つの軸 ===== */}
+      <section className="relative mx-auto max-w-3xl px-6 pb-20">
+        <h2 className="text-center text-xl font-black sm:text-2xl">
+          サボり方を読み解く<span className="text-amber">4つの軸</span>
+        </h2>
+        <p className="mt-3 text-center text-sm text-cream-dim">
+          4文字の組み合わせ（例：PIFL）が、あなたのサボりの設計図になります。
+        </p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {AXIS_INFO.map((axis) => (
+            <div key={axis.axis} className="glass rounded-3xl p-6">
+              <p className="text-xs font-bold tracking-widest text-amber">
+                {axis.name}
+              </p>
+              <p className="mt-1 text-sm font-black">{axis.question}</p>
+              <div className="mt-4 space-y-3">
+                {[axis.a, axis.b].map((p) => (
+                  <div key={p.letter} className="flex items-start gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-black text-cream">
+                      {p.letter}
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-cream">
+                        {p.label}
+                        <span className="ml-1.5 text-[10px] font-bold text-cream-dim">
+                          {p.en}
+                        </span>
+                      </p>
+                      <p className="mt-0.5 text-[11px] leading-relaxed text-cream-dim">
+                        {p.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -102,7 +145,7 @@ export default function Home() {
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
-            { step: "1", emoji: "✍️", title: "12問に答える", body: "ぜんぶ2択。深く考えず、直感でどうぞ。" },
+            { step: "1", emoji: "✍️", title: "16問に答える", body: "基本は2択。迷ったら「どちらでもない」でOK。" },
             { step: "2", emoji: "🦥", title: "サボり動物が判明", body: "4つの軸から、16タイプのどれかに辿り着きます。" },
             { step: "3", emoji: "💌", title: "処方箋をもらう", body: "あなたの型に合わせた「サボり方」の処方箋つき。" },
           ].map((s) => (

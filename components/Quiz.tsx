@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { QUESTIONS, computeType } from "@/lib/questions";
+import { NEUTRAL, QUESTIONS, computeType } from "@/lib/questions";
 
 export default function Quiz() {
   const router = useRouter();
@@ -22,7 +22,9 @@ export default function Quiz() {
       setStep(step + 1);
     } else {
       setNavigating(true);
-      router.push(`/result/${computeType(next)}`);
+      // 全問「どちらでもない」は隠し要素（悟りのナマケモノ）として結果ページで種明かしする
+      const zen = next.every((p) => p === NEUTRAL);
+      router.push(`/result/${computeType(next)}${zen ? "?zen=1" : ""}`);
     }
   };
 
@@ -84,6 +86,12 @@ export default function Quiz() {
               B
             </span>
             {q.optionB.label}
+          </button>
+          <button
+            onClick={() => answer(NEUTRAL)}
+            className="option-card mx-auto rounded-full border border-white/15 px-6 py-2.5 text-sm font-bold text-cream-dim hover:text-cream"
+          >
+            🦥 どちらでもない
           </button>
         </div>
       </div>
