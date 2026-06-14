@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Zen_Maru_Gothic } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const zenMaru = Zen_Maru_Gothic({
@@ -34,7 +35,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className={`${zenMaru.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-dusk">{children}</body>
+      <body className="min-h-full flex flex-col bg-dusk">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
